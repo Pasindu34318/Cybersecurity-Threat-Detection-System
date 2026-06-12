@@ -2,6 +2,12 @@ failed_attempts = {}
 blocked_ips = set()
 
 FAILED_LIMIT = 5
+BLOCKED_IPS_FILE = "blocked_ips.log"
+
+
+def record_blocked_ip(ip):
+    with open(BLOCKED_IPS_FILE, "a") as file:
+        file.write(ip + "\n")
 
 
 def analyze_log(line):
@@ -23,6 +29,7 @@ def analyze_log(line):
 
         if failed_attempts[ip] >= FAILED_LIMIT:
             blocked_ips.add(ip)
+            record_blocked_ip(ip)
             return f"🚨 BRUTE FORCE ATTACK DETECTED FROM {ip}"
 
     return None
